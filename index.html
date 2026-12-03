@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Arturo Games</title>
+
+<style>
+
+:root {
+    --bg: #f5f6fa;
+    --panel: #ffffff;
+    --text: #202124;
+    --secondary: #777b85;
+    --border: #e5e7eb;
+    --yellow: #ffcf33;
+    --hover: #eeeeF4;
+    --shadow: rgba(0,0,0,0.07);
+}
+
+body.dark {
+    --bg: #101114;
+    --panel: #191b20;
+    --text: #f5f5f5;
+    --secondary: #a1a1aa;
+    --border: #2b2d35;
+    --hover: #292b32;
+    --shadow: rgba(0,0,0,0.25);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    transition: background .3s, color .3s;
+}
+
+button, input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* BARRA SUPERIOR */
+
+header {
+    height: 76px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 28px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    gap: 20px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 22px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+/* LOGOTIPO */
+
+.logo {
+    width: 44px;
+    height: 44px;
+}
+
+.search {
+    width: 100%;
+    max-width: 420px;
+    padding: 13px 18px;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    outline: none;
+}
+
+.search:focus {
+    border-color: var(--yellow);
+}
+
+.theme {
+    background: var(--hover);
+    border: none;
+    color: var(--text);
+    border-radius: 12px;
+    width: 46px;
+    height: 46px;
+    font-size: 21px;
+    flex-shrink: 0;
+}
+
+/* MENÚ LATERAL */
+
+aside {
+    width: 230px;
+    position: fixed;
+    top: 76px;
+    bottom: 0;
+    background: var(--panel);
+    border-right: 1px solid var(--border);
+    padding: 22px 15px;
+    overflow-y: auto;
+}
+
+.menu-title {
+    color: var(--secondary);
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    margin: 20px 12px 12px;
+}
+
+.menu-item {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 15px;
+    border: none;
+    background: transparent;
+    color: var(--text);
+    border-radius: 10px;
+    margin-bottom: 5px;
+    transition: .2s;
+}
+
+.menu-item:hover {
+    background: var(--hover);
+}
+
+.menu-item.active {
+    background: var(--yellow);
+    color: #191919;
+    font-weight: bold;
+}
+
+/* CONTENIDO PRINCIPAL */
+
+main {
+    margin-left: 230px;
+    padding: 32px;
+}
+
+/* PORTADA */
+
+.hero {
+    background: linear-gradient(125deg, #ffe16b, #ffbb23);
+    color: #202020;
+    border-radius: 24px;
+    padding: 45px;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 30px;
+}
+
+.hero h1 {
+    font-size: clamp(32px, 5vw, 48px);
+    margin: 10px 0;
+    letter-spacing: -2px;
+}
+
+.hero p {
+    font-size: 17px;
+    line-height: 1.6;
+    max-width: 440px;
+}
+
+.hero button {
+    padding: 14px 24px;
+    border: none;
+    border-radius: 12px;
+    background: #191919;
+    color: white;
+    font-weight: bold;
+}
+
+.hero button:hover {
+    background: #373737;
+}
+
+.badge {
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+/* CATEGORÍAS */
+
+.categories {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 24px 0;
+}
+
+.category {
+    border: 1px solid var(--border);
+    padding: 10px 18px;
+    border-radius: 30px;
+    background: var(--panel);
+    color: var(--text);
+    transition: .2s;
+}
+
+.category:hover {
+    transform: translateY(-2px);
+}
+
+.category.active {
+    background: var(--yellow);
+    color: #161616;
+    border-color: var(--yellow);
+}
+
+/* TARJETAS DE JUEGOS */
+
+.games {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 22px;
+}
+
+.game {
+    background: var(--panel);
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: 0 5px 15px var(--shadow);
+    transition: transform .2s;
+    cursor: pointer;
+}
+
+.game:hover {
+    transform: translateY(-6px);
+}
+
+.cover {
+    height: 145px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 65px;
+}
+
+.game-info {
+    padding: 17px;
+}
+
+.game-info h3 {
+    margin: 0 0 7px;
+    font-size: 17px;
+}
+
+.game-info span {
+    font-size: 12px;
+    color: var(--secondary);
+}
+
+.empty {
+    color: var(--secondary);
+    display: none;
+    padding: 30px 0;
+}
+
+/* VENTANA DE JUEGO */
+
+dialog {
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 30px;
+    background: var(--panel);
+    color: var(--text);
+    max-width: 420px;
+    width: 90%;
+    text-align: center;
+}
+
+dialog::backdrop {
+    background: rgba(0,0,0,.65);
+}
+
+dialog button {
+    background: var(--yellow);
+    color: #191919;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+footer {
+    margin-top: 60px;
+    padding: 25px 0;
+    color: var(--secondary);
+    font-size: 13px;
+    border-top: 1px solid var(--border);
+}
+
+/* CELULARES */
+
+@media(max-width: 760px) {
+
+    aside {
+        display: none;
+    }
+
+    main {
+        margin-left: 0;
+        padding: 18px;
+    }
+
+    header {
+        padding: 0 15px;
+        gap: 10px;
+    }
+
+    .brand {
+        font-size: 15px;
+    }
+
+    .logo {
+        width: 32px;
+        height: 32px;
+    }
+
+    .hero {
+        padding: 25px;
+    }
+
+    .games {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .cover {
+        height: 115px;
+        font-size: 45px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="brand">
+
+        <!-- POLLITO MINIMALISTA -->
+
+        <svg class="logo" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="46" fill="#FFD43B"/>
+            <circle cx="34" cy="43" r="5" fill="#202020"/>
+            <circle cx="66" cy="43" r="5" fill="#202020"/>
+            <path d="M40 55 L60 55 L50 68 Z" fill="#FF8C24"/>
+        </svg>
+
+        Arturo Games
+
+    </div>
+
+    <input
+        id="search"
+        class="search"
+        placeholder="Buscar juegos..."
+        aria-label="Buscar juegos"
+    >
+
+    <button
+        class="theme"
+        id="themeButton"
+        aria-label="Cambiar tema"
+        onclick="toggleTheme()"
+    >🌙</button>
+
+</header>
+
+<aside>
+
+    <div class="menu-title">EXPLORAR</div>
+
+    <button class="menu-item active" data-category="Todos">
+        ⌂ &nbsp; Inicio
+    </button>
+
+    <button class="menu-item" data-category="Arcade">
+        🎮 &nbsp; Arcade
+    </button>
+
+    <button class="menu-item" data-category="Lógica">
+        🧠 &nbsp; Lógica
+    </button>
+
+    <button class="menu-item" data-category="Educación">
+        📚 &nbsp; Educación
+    </button>
+
+    <button class="menu-item" data-category="Habilidad">
+        ⚡ &nbsp; Habilidad
+    </button>
+
+    <button class="menu-item" data-category="Simulación">
+        🌐 &nbsp; Simulación
+    </button>
+
+</aside>
+
+<main>
+
+    <section class="hero">
+
+        <span class="badge">ARTURO GAMES ORIGINALS</span>
+
+        <h1>Juega. Aprende.<br>Descubre.</h1>
+
+        <p>
+            Explora juegos, supera desafíos y descubre
+            nuevas formas de aprender mientras te diviertes.
+        </p>
+
+        <button onclick="document.getElementById('catalogo').scrollIntoView({behavior:'smooth'})">
+            Explorar juegos →
+        </button>
+
+    </section>
+
+    <h2 id="catalogo">Explorar juegos</h2>
+
+    <div class="categories" id="categories"></div>
+
+    <div class="games" id="games"></div>
+
+    <div class="empty" id="empty">
+        No se encontraron juegos.
+    </div>
+
+    <footer>
+        © 2026 Arturo Games · Play. Learn. Discover.
+    </footer>
+
+</main>
+
+<dialog id="gameDialog">
+
+    <div style="font-size:60px" id="dialogIcon"></div>
+
+    <h2 id="dialogTitle"></h2>
+
+    <p>Este juego estará disponible próximamente.</p>
+
+    <button onclick="document.getElementById('gameDialog').close()">
+        Regresar
+    </button>
+
+</dialog>
+
+<script>
+
+/* CATÁLOGO */
+
+const games = [
+
+    {
+        name: "Number Fusion",
+        category: "Lógica",
+        icon: "2048",
+        color: "#E6A34E"
+    },
+
+    {
+        name: "Neon Snake",
+        category: "Arcade",
+        icon: "🐍",
+        color: "#20A875"
+    },
+
+    {
+        name: "Word Challenge",
+        category: "Educación",
+        icon: "🔤",
+        color: "#7868D8"
+    },
+
+    {
+        name: "GeoQuest",
+        category: "Educación",
+        icon: "🌎",
+        color: "#2986DB"
+    },
+
+    {
+        name: "Memory X",
+        category: "Lógica",
+        icon: "🧩",
+        color: "#D85DA0"
+    },
+
+    {
+        name: "Math Rush",
+        category: "Educación",
+        icon: "➗",
+        color: "#EF7255"
+    },
+
+    {
+        name: "Block Tower",
+        category: "Habilidad",
+        icon: "🧱",
+        color: "#4FA6C2"
+    },
+
+    {
+        name: "Reaction Lab",
+        category: "Habilidad",
+        icon: "⚡",
+        color: "#8874E8"
+    },
+
+    {
+        name: "City Builder",
+        category: "Simulación",
+        icon: "🏙️",
+        color: "#617C9F"
+    },
+
+    {
+        name: "Pixel Pong",
+        category: "Arcade",
+        icon: "🏓",
+        color: "#414854"
+    }
+
+];
+
+const categories = [
+    "Todos",
+    "Arcade",
+    "Lógica",
+    "Educación",
+    "Habilidad",
+    "Simulación"
+];
+
+let selectedCategory = "Todos";
+
+/* MOSTRAR CATEGORÍAS */
+
+categories.forEach(category => {
+
+    const button = document.createElement("button");
+
+    button.className = "category";
+    button.dataset.category = category;
+    button.textContent = category;
+
+    button.addEventListener("click", () => {
+        setCategory(category);
+    });
+
+    document.getElementById("categories").appendChild(button);
+
+});
+
+/* FILTRAR JUEGOS */
+
+function setCategory(category) {
+
+    selectedCategory = category;
+
+    document.querySelectorAll("[data-category]").forEach(button => {
+
+        button.classList.toggle(
+            "active",
+            button.dataset.category === category
+        );
+
+    });
+
+    renderGames();
+
+}
+
+document.querySelectorAll(".menu-item").forEach(button => {
+
+    button.addEventListener("click", () => {
+        setCategory(button.dataset.category);
+    });
+
+});
+
+/* MOSTRAR JUEGOS */
+
+function renderGames() {
+
+    const container = document.getElementById("games");
+
+    const search = document.getElementById("search")
+        .value.toLowerCase().trim();
+
+    container.innerHTML = "";
+
+    const filtered = games.filter(game => {
+
+        const matchesCategory =
+            selectedCategory === "Todos" ||
+            game.category === selectedCategory;
+
+        const matchesSearch =
+            game.name.toLowerCase().includes(search);
+
+        return matchesCategory && matchesSearch;
+
+    });
+
+    filtered.forEach(game => {
+
+        const card = document.createElement("article");
+
+        card.className = "game";
+        card.tabIndex = 0;
+        card.setAttribute("role", "button");
+
+        card.innerHTML = `
+            <div class="cover"
+                style="background:${game.color};color:white;font-weight:bold">
+                ${game.icon}
+            </div>
+
+            <div class="game-info">
+                <h3>${game.name}</h3>
+                <span>${game.category}</span>
+            </div>
+        `;
+
+        card.onclick = () => openGame(game);
+
+        card.onkeydown = event => {
+            if(event.key === "Enter" || event.key === " "){
+                event.preventDefault();
+                openGame(game);
+            }
+        };
+
+        container.appendChild(card);
+
+    });
+
+    document.getElementById("empty").style.display =
+        filtered.length ? "none" : "block";
+
+}
+
+/* ABRIR JUEGO */
+
+function openGame(game) {
+
+    document.getElementById("dialogTitle")
+        .textContent = game.name;
+
+    document.getElementById("dialogIcon")
+        .textContent = game.icon;
+
+    document.getElementById("gameDialog").showModal();
+
+}
+
+/* BUSCADOR */
+
+document.getElementById("search")
+    .addEventListener("input", renderGames);
+
+/* MODO CLARO Y OSCURO */
+
+function toggleTheme() {
+
+    const dark = document.body.classList.toggle("dark");
+
+    localStorage.setItem(
+        "arturo-theme",
+        dark ? "dark" : "light"
+    );
+
+    updateThemeButton();
+
+}
+
+function updateThemeButton() {
+
+    document.getElementById("themeButton").textContent =
+        document.body.classList.contains("dark")
+        ? "☀️"
+        : "🌙";
+
+}
+
+if(localStorage.getItem("arturo-theme") === "dark") {
+
+    document.body.classList.add("dark");
+
+}
+
+updateThemeButton();
+setCategory("Todos");
+
+</script>
+
+</body>
+</html>
