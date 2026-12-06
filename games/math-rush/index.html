@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Math Rush | Arturo Games</title>
+
+<style>
+
+:root {
+    --fondo: #f1f5f9;
+    --tarjeta: #ffffff;
+    --texto: #0f172a;
+    --acento: #facc15;
+    --borde: #cbd5e1;
+}
+
+body.dark {
+    --fondo: #0f172a;
+    --tarjeta: #1e293b;
+    --texto: #f8fafc;
+    --borde: #475569;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, Arial, sans-serif;
+    background: var(--fondo);
+    color: var(--texto);
+    transition: background .3s, color .3s;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 5%;
+    background: var(--tarjeta);
+    border-bottom: 1px solid var(--borde);
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--texto);
+    text-decoration: none;
+}
+
+main {
+    max-width: 600px;
+    margin: 35px auto;
+    padding: 20px;
+}
+
+.card {
+    background: var(--tarjeta);
+    padding: 30px;
+    border-radius: 24px;
+    text-align: center;
+    box-shadow: 0 10px 40px #00000012;
+}
+
+h1 {
+    font-size: 42px;
+    margin: 0;
+}
+
+.stats {
+    display: flex;
+    justify-content: space-around;
+    gap: 10px;
+    margin: 25px 0;
+}
+
+.stats strong {
+    display: block;
+    font-size: 26px;
+    margin-top: 5px;
+}
+
+#pregunta {
+    font-size: 48px;
+    font-weight: bold;
+    margin: 30px 0;
+}
+
+input, select {
+    width: 100%;
+    padding: 15px;
+    margin: 8px 0;
+    border-radius: 12px;
+    border: 1px solid var(--borde);
+    background: var(--fondo);
+    color: var(--texto);
+    font-size: 18px;
+    text-align: center;
+}
+
+button {
+    padding: 14px 20px;
+    border: none;
+    border-radius: 12px;
+    background: var(--acento);
+    color: #111827;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 15px;
+    transition: transform .15s, filter .15s;
+}
+
+button:hover {
+    filter: brightness(.93);
+}
+
+button:active {
+    transform: scale(.97);
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.principal {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.secundario {
+    background: var(--fondo);
+    color: var(--texto);
+    border: 1px solid var(--borde);
+}
+
+.salir {
+    background: #dc2626;
+    color: white;
+}
+
+.barra {
+    height: 8px;
+    background: var(--borde);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+#progreso {
+    height: 100%;
+    width: 100%;
+    background: var(--acento);
+    transition: width .3s;
+}
+
+#mensaje {
+    min-height: 25px;
+    font-weight: bold;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    opacity: .7;
+    font-size: 13px;
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 34px;
+    }
+
+    #pregunta {
+        font-size: 38px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <a class="logo" href="../../index.html">
+        🐤 Arturo Games
+    </a>
+
+    <button id="tema" onclick="cambiarTema()"
+        aria-label="Cambiar tema">
+        🌙
+    </button>
+
+</header>
+
+<main>
+
+<div class="card">
+
+    <h1>Math Rush</h1>
+
+    <p>Piensa rápido. Supera tu récord.</p>
+
+    <label for="nivel">Dificultad</label>
+
+    <select id="nivel">
+        <option value="facil">Fácil</option>
+        <option value="medio">Intermedio</option>
+        <option value="experto">Experto</option>
+    </select>
+
+    <div class="stats">
+
+        <div>
+            Tiempo
+            <strong id="tiempo">60</strong>
+        </div>
+
+        <div>
+            Puntos
+            <strong id="puntos">0</strong>
+        </div>
+
+        <div>
+            Récord
+            <strong id="record">0</strong>
+        </div>
+
+    </div>
+
+    <div class="barra">
+        <div id="progreso"></div>
+    </div>
+
+    <div id="pregunta">¿Listo?</div>
+
+    <form id="formulario">
+
+        <input
+            type="number"
+            id="respuesta"
+            placeholder="Tu respuesta"
+            autocomplete="off"
+            aria-label="Tu respuesta"
+            disabled
+            required
+        >
+
+        <button
+            class="principal"
+            id="enviar"
+            type="submit"
+            disabled>
+            Comprobar
+        </button>
+
+    </form>
+
+    <button class="principal"
+        id="iniciar"
+        onclick="iniciarJuego()">
+        ▶ Iniciar juego
+    </button>
+
+    <button class="principal secundario"
+        onclick="iniciarJuego()">
+        ↻ Reiniciar juego
+    </button>
+
+    <button class="principal salir"
+        onclick="salirJuego()">
+        ← Salir del juego
+    </button>
+
+    <p id="mensaje" aria-live="polite"></p>
+
+</div>
+
+</main>
+
+<footer>
+    Arturo Games · Math Rush 1.1
+</footer>
+
+<script>
+
+// VARIABLES DEL JUEGO
+
+const $ = id => document.getElementById(id);
+
+let tiempo = 60;
+let puntos = 0;
+let resultado = 0;
+let intervalo;
+let jugando = false;
+let finPartida = 0;
+
+let record = Number(
+    localStorage.getItem("mathRushRecord") || 0
+);
+
+$("record").textContent = record;
+
+
+// NÚMEROS ALEATORIOS
+
+function aleatorio(min, max) {
+
+    return Math.floor(
+        Math.random() * (max - min + 1)
+    ) + min;
+
+}
+
+
+// GENERAR OPERACIONES
+
+function nuevaPregunta() {
+
+    const nivel = $("nivel").value;
+
+    let limite = nivel === "facil" ? 10 :
+                 nivel === "medio" ? 25 : 100;
+
+    let a = aleatorio(1, limite);
+    let b = aleatorio(1, limite);
+
+    let operaciones = nivel === "facil"
+        ? ["+", "−"]
+        : nivel === "medio"
+        ? ["+", "−", "×"]
+        : ["+", "−", "×", "÷"];
+
+    let signo = operaciones[
+        aleatorio(0, operaciones.length - 1)
+    ];
+
+    if (signo === "+") {
+        resultado = a + b;
+    }
+
+    if (signo === "−") {
+
+        if (b > a) {
+            [a, b] = [b, a];
+        }
+
+        resultado = a - b;
+    }
+
+    if (signo === "×") {
+
+        b = aleatorio(1, 12);
+        resultado = a * b;
+
+    }
+
+    if (signo === "÷") {
+
+        resultado = aleatorio(1, 20);
+        a = b * resultado;
+
+    }
+
+    $("pregunta").textContent =
+        `${a} ${signo} ${b}`;
+
+    $("respuesta").value = "";
+    $("respuesta").focus();
+
+}
+
+
+// INICIAR Y REINICIAR JUEGO
+
+function iniciarJuego() {
+
+    clearInterval(intervalo);
+    detenerMusica();
+
+    tiempo = 60;
+    puntos = 0;
+    jugando = true;
+    finPartida = Date.now() + 60000;
+
+    $("tiempo").textContent = 60;
+    $("puntos").textContent = 0;
+    $("progreso").style.width = "100%";
+
+    $("mensaje").textContent = "";
+    $("respuesta").disabled = false;
+    $("enviar").disabled = false;
+    $("nivel").disabled = true;
+    $("iniciar").disabled = true;
+
+    iniciarMusica();
+
+    nuevaPregunta();
+
+    intervalo = setInterval(() => {
+
+        tiempo = Math.max(
+            0,
+            Math.ceil((finPartida - Date.now()) / 1000)
+        );
+
+        $("tiempo").textContent = tiempo;
+
+        $("progreso").style.width =
+            (tiempo / 60 * 100) + "%";
+
+        if (tiempo <= 0) {
+            finalizar();
+        }
+
+    }, 100);
+
+}
+
+
+// COMPROBAR RESPUESTA
+
+$("formulario").addEventListener(
+    "submit", function(evento) {
+
+        evento.preventDefault();
+
+        if (!jugando) return;
+
+        if (Date.now() >= finPartida) {
+            finalizar();
+            return;
+        }
+
+        if ($("respuesta").value.trim() === "") {
+            return;
+        }
+
+        let respuesta = Number(
+            $("respuesta").value
+        );
+
+        if (respuesta === resultado) {
+
+            puntos += 10;
+
+            $("mensaje").textContent =
+                "¡Correcto! +10";
+
+            $("mensaje").style.color = "#16a34a";
+
+        } else {
+
+            puntos = Math.max(0, puntos - 5);
+
+            $("mensaje").textContent =
+                "Incorrecto. Respuesta: " + resultado;
+
+            $("mensaje").style.color = "#ef4444";
+
+        }
+
+        $("puntos").textContent = puntos;
+
+        nuevaPregunta();
+
+    }
+);
+
+
+// FINALIZAR PARTIDA
+
+function finalizar() {
+
+    clearInterval(intervalo);
+
+    detenerMusica();
+
+    jugando = false;
+
+    $("tiempo").textContent = 0;
+    $("progreso").style.width = "0%";
+
+    $("respuesta").disabled = true;
+    $("enviar").disabled = true;
+    $("nivel").disabled = false;
+    $("iniciar").disabled = false;
+
+    $("pregunta").textContent = "¡Tiempo!";
+
+    if (puntos > record) {
+
+        record = puntos;
+
+        localStorage.setItem(
+            "mathRushRecord", record
+        );
+
+        $("record").textContent = record;
+
+        $("mensaje").textContent =
+            "🏆 ¡Nuevo récord! " + puntos + " puntos";
+
+    } else {
+
+        $("mensaje").textContent =
+            "Puntuación final: " + puntos;
+
+    }
+
+    $("mensaje").style.color = "";
+
+}
+
+
+// MÚSICA ELECTRÓNICA ORIGINAL
+
+let audioCtx;
+let ritmo;
+let paso = 0;
+let musicaActiva = false;
+let sesionMusical = 0;
+
+function reproducirPulso() {
+
+    if (!musicaActiva || !audioCtx) return;
+
+    const oscilador = audioCtx.createOscillator();
+    const volumen = audioCtx.createGain();
+
+    const notas = [
+        130, 130, 196, 130,
+        164, 130, 196, 164
+    ];
+
+    const ahora = audioCtx.currentTime;
+
+    oscilador.type = "triangle";
+
+    oscilador.frequency.value =
+        notas[paso % notas.length];
+
+    volumen.gain.setValueAtTime(
+        0.001, ahora
+    );
+
+    volumen.gain.exponentialRampToValueAtTime(
+        0.08, ahora + 0.01
+    );
+
+    volumen.gain.exponentialRampToValueAtTime(
+        0.001, ahora + 0.18
+    );
+
+    oscilador.connect(volumen);
+    volumen.connect(audioCtx.destination);
+
+    oscilador.start(ahora);
+    oscilador.stop(ahora + 0.20);
+
+    paso++;
+
+}
+
+
+// INICIAR MÚSICA AUTOMÁTICAMENTE
+
+async function iniciarMusica() {
+
+    const sesion = ++sesionMusical;
+
+    try {
+
+        const Audio = window.AudioContext ||
+                      window.webkitAudioContext;
+
+        if (!Audio) return;
+
+        if (!audioCtx) {
+            audioCtx = new Audio();
+        }
+
+        await audioCtx.resume();
+
+        if (sesion !== sesionMusical || !jugando) {
+            return;
+        }
+
+        musicaActiva = true;
+        paso = 0;
+
+        clearInterval(ritmo);
+
+        reproducirPulso();
+
+        ritmo = setInterval(
+            reproducirPulso, 280
+        );
+
+    } catch (error) {
+
+        console.log("Audio no disponible.");
+
+    }
+
+}
+
+
+// DETENER MÚSICA
+
+function detenerMusica() {
+
+    sesionMusical++;
+
+    clearInterval(ritmo);
+
+    musicaActiva = false;
+
+}
+
+
+// SALIR DEL JUEGO
+
+function salirJuego() {
+
+    clearInterval(intervalo);
+
+    jugando = false;
+
+    detenerMusica();
+
+    window.location.href = "../../index.html";
+
+}
+
+
+// MODO CLARO Y OSCURO
+
+function aplicarTema(oscuro) {
+
+    document.body.classList.toggle(
+        "dark", oscuro
+    );
+
+    $("tema").textContent =
+        oscuro ? "☀️" : "🌙";
+
+}
+
+function cambiarTema() {
+
+    let oscuro =
+        !document.body.classList.contains("dark");
+
+    aplicarTema(oscuro);
+
+    localStorage.setItem(
+        "arturoTheme",
+        oscuro ? "dark" : "light"
+    );
+
+}
+
+let temaGuardado =
+    localStorage.getItem("arturoTheme");
+
+aplicarTema(
+
+    temaGuardado
+        ? temaGuardado === "dark"
+        : window.matchMedia(
+            "(prefers-color-scheme: dark)"
+          ).matches
+
+);
+
+window.addEventListener("pagehide", () => {
+
+    clearInterval(intervalo);
+    jugando = false;
+    detenerMusica();
+
+});
+
+</script>
+
+</body>
+</html>
