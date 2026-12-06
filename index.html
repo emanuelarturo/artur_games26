@@ -671,6 +671,11 @@ function renderGames() {
 
 function openGame(game) {
 
+    if (game.name === "Math Rush") {
+        window.location.href = "games/math-rush/index.html";
+        return;
+    }
+
     document.getElementById("dialogTitle")
         .textContent = game.name;
 
